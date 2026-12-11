@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kochen ein Pfannkuchen mit mich!</title>
+  <meta name="description" content="Meine Website für den Deutschkurs: Wir backen zusammen einen Pfannkuchen – und bei jedem Schritt lernst du etwas über mich.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='18' fill='%23E49A3A'/%3E%3Ccircle r='12' fill='%23F7C46A'/%3E%3Crect x='-6' y='-5' width='12' height='9' rx='2' fill='%23FFE07A'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#rezept">Zum Rezept springen</a>
+
+<!-- ============================================================
+     Gemeinsame Grafiken (Farbverläufe, Icons, Pfannkuchen)
+     ============================================================ -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4E6C6"/>
+    </linearGradient>
+    <radialGradient id="g-batter" cx=".45" cy=".4" r=".7">
+      <stop offset="0" stop-color="#FBE3A2"/><stop offset="1" stop-color="#EEC56C"/>
+    </radialGradient>
+    <radialGradient id="g-raw" cx=".45" cy=".4" r=".7">
+      <stop offset="0" stop-color="#FCEBBB"/><stop offset="1" stop-color="#F1D28A"/>
+    </radialGradient>
+    <radialGradient id="g-cake" cx=".45" cy=".4" r=".65">
+      <stop offset="0" stop-color="#F7C46A"/><stop offset=".7" stop-color="#E49A3A"/><stop offset="1" stop-color="#CF8130"/>
+    </radialGradient>
+    <radialGradient id="g-pan" cx=".5" cy=".45" r=".6">
+      <stop offset="0" stop-color="#57534F"/><stop offset="1" stop-color="#2E2B29"/>
+    </radialGradient>
+    <linearGradient id="g-syrup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B8691F"/><stop offset="1" stop-color="#7A3A0E"/>
+    </linearGradient>
+    <clipPath id="clip-bowl"><ellipse cx="200" cy="180" rx="126" ry="27"/></clipPath>
+
+    <!-- großer Pfannkuchen (Startseite + Finale) -->
+    <g id="cake-l">
+      <path d="M-120,0 L-120,20 A120,34 0 0 0 120,20 L120,0 A120,34 0 0 1 -120,0Z" fill="#C9802F"/>
+      <path d="M-118,6 A120,34 0 0 0 118,6" fill="none" stroke="#E7A54A" stroke-width="3" opacity=".7"/>
+      <ellipse rx="120" ry="34" fill="url(#g-cake)"/>
+      <ellipse rx="78" ry="20" fill="#FAD37F" opacity=".35"/>
+      <ellipse cx="-58" cy="-8" rx="10" ry="4" fill="#C47A2A" opacity=".25"/>
+      <ellipse cx="44" cy="10" rx="12" ry="4" fill="#C47A2A" opacity=".22"/>
+      <ellipse cx="70" cy="-12" rx="7" ry="3" fill="#C47A2A" opacity=".22"/>
+    </g>
+    <!-- Sirup-Pfütze mit Tropfen -->
+    <path id="syrup-pool" d="M-50,-6 C-40,-18 30,-20 48,-8 C60,0 52,12 40,14 L38,30 C38,36 32,36 32,30 L30,15 C10,18 -20,18 -36,12 L-38,24 C-38,30 -44,30 -44,24 L-46,8 C-54,4 -56,-2 -50,-6Z"/>
+
+    <!-- Icons (Linienstil) -->
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M17 7 7 17M7 7l10 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- Ladebildschirm -->
+<div class="loader" aria-hidden="true">
+  <svg class="loader-pan" viewBox="0 0 200 90">
+    <path d="M150,42 L196,34 a6,6 0 0 1 2,11 L152,56Z" fill="#3A3634"/>
+    <ellipse cx="80" cy="48" rx="76" ry="26" fill="#3A3634"/>
+    <ellipse cx="80" cy="44" rx="70" ry="22" fill="url(#g-pan)"/>
+    <ellipse class="loader-cake" cx="80" cy="44" rx="46" ry="13" fill="url(#g-cake)"/>
+  </svg>
+  <p class="loader-num"><span id="loader-num">0</span>%</p>
+  <p class="loader-text">Die Pfanne wird heiß …</p>
+</div>
+
+<!-- ============================================================
+     Kopfzeile
+     ============================================================ -->
+<header class="site-header">
+  <a class="brand" href="#top">
+    <svg class="brand-mark" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="#E49A3A"/><circle r="12" fill="#F7C46A"/><rect x="-6" y="-5" width="12" height="9" rx="2" fill="#FFE07A"/></svg>
+    <span>Noras Küche</span>
+  </a>
+  <div class="header-right">
+    <p class="baked" aria-live="polite"><span id="baked-count">0</span>/7 gebacken</p>
+    <a class="btn btn-small" href="#alle-seiten">Alle Seiten</a>
+  </div>
+</header>
+
+<!-- ============================================================
+     Schritt-Leiste (die "Pfannkuchen-Kugel" wandert von Schritt zu Schritt)
+     ============================================================ -->
+<nav class="rail" aria-label="Rezeptschritte">
+  <div class="rail-track">
+    <span class="rail-line" aria-hidden="true"></span>
+    <span class="rail-fill" aria-hidden="true"></span>
+    <ol class="rail-stations">
+      <li style="--i:0"><a class="station" href="#schritt-1" data-name="Die Eier"><span class="dot"></span><span class="num" aria-hidden="true">1</span><span class="sr-only">Schritt 1: Die Eier</span></a></li>
+      <li style="--i:1"><a class="station" href="#schritt-2" data-name="Mehl &amp; Zucker"><span class="dot"></span><span class="num" aria-hidden="true">2</span><span class="sr-only">Schritt 2: Mehl und Zucker</span></a></li>
+      <li style="--i:2"><a class="station" href="#schritt-3" data-name="Schokostückchen"><span class="dot"></span><span class="num" aria-hidden="true">3</span><span class="sr-only">Schritt 3: Schokostückchen</span></a></li>
+      <li style="--i:3"><a class="station" href="#schritt-4" data-name="Teig gießen"><span class="dot"></span><span class="num" aria-hidden="true">4</span><span class="sr-only">Schritt 4: Teig gießen</span></a></li>
+      <li style="--i:4"><a class="station" href="#schritt-5" data-name="Wenden"><span class="dot"></span><span class="num" aria-hidden="true">5</span><span class="sr-only">Schritt 5: Wenden</span></a></li>
+      <li style="--i:5"><a class="station" href="#schritt-6" data-name="Auf den Teller"><span class="dot"></span><span class="num" aria-hidden="true">6</span><span class="sr-only">Schritt 6: Auf den Teller</span></a></li>
+      <li style="--i:6"><a class="station" href="#schritt-7" data-name="Butter &amp; Sirup"><span class="dot"></span><span class="num" aria-hidden="true">7</span><span class="sr-only">Schritt 7: Butter und Sirup</span></a></li>
+    </ol>
+    <span class="rail-token" aria-hidden="true">
+      <svg viewBox="-20 -20 40 40"><circle r="17" fill="url(#g-cake)" stroke="#B9732C" stroke-width="2"/><circle r="10" fill="#FAD37F" opacity=".45"/><rect x="-6" y="-5" width="12" height="9" rx="2" fill="#FFE07A" stroke="#E8B54A"/></svg>
+    </span>
+  </div>
+  <p class="rail-label" aria-hidden="true"><span class="rail-num">01</span> <span class="rail-name">Die Eier</span></p>
+</nav>
+
+<main id="top">
+
+  <!-- ============================================================
+       START
+       ============================================================ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="hand">Ein Rezept von Nora Broering</p>
+      <h1 id="hero-title" class="hero-title">Kochen ein <mark>Pfannkuchen</mark> mit mich!</h1>
+      <p class="hero-lede">Hallo und willkommen! Das ist meine Website für Deutsch 1. Wir kochen einen Pfannkuchen aber die Schritten hat Information über mich.</p>
+
+      <div class="zutaten">
+        <h2 class="hand zutaten-title">Die Zutaten</h2>
+        <ul>
+          <li>2 Eier</li>
+          <li>200 g Mehl</li>
+          <li>2 EL Zucker</li>
+          <li>1 Handvoll Schokostückchen</li>
+          <li>1 Stück Butter</li>
+          <li>Ahornsirup</li>
+        </ul>
+      </div>
+
+      <a class="btn btn-primary btn-big" href="#schritt-1">Los geht’s! <svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+    </div>
+
+    <div class="hero-art-wrap">
+      <svg class="hero-art" viewBox="0 0 400 380" role="img" aria-label="Ein Stapel Pfannkuchen mit Butter und Ahornsirup">
+        <g class="steam" fill="none" stroke="#E8C98A" stroke-width="5" stroke-linecap="round">
+          <path d="M160,140 c-12,-16 12,-26 0,-44 c-8,-12 4,-22 4,-22"/>
+          <path d="M205,128 c-12,-16 12,-26 0,-44 c-8,-12 4,-22 4,-22"/>
+          <path d="M250,140 c-12,-16 12,-26 0,-44 c-8,-12 4,-22 4,-22"/>
+        </g>
+        <ellipse cx="200" cy="352" rx="165" ry="14" fill="#E9D3A2" opacity=".55"/>
+        <ellipse cx="200" cy="320" rx="172" ry="44" fill="#FFFFFF" stroke="#E6D3A8" stroke-width="2"/>
+        <ellipse cx="200" cy="316" rx="150" ry="35" fill="none" stroke="#FFD54F" stroke-width="5"/>
+        <use href="#cake-l" x="200" y="290"/>
+        <use href="#cake-l" x="200" y="262"/>
+        <use href="#cake-l" x="200" y="234"/>
+        <use href="#cake-l" x="200" y="206"/>
+        <use href="#syrup-pool" transform="translate(200,206) scale(1.6,1.3)" fill="url(#g-syrup)" opacity=".92"/>
+        <g transform="translate(200,194)">
+          <rect x="-24" y="-13" width="48" height="24" rx="5" fill="#FFE07A" stroke="#E8B54A" stroke-width="1.5"/>
+          <rect x="-24" y="-13" width="48" height="9" rx="4" fill="#FFF0B3"/>
+        </g>
+      </svg>
+    </div>
+
+    <a class="scroll-cue" href="#schritt-1"><span>Scroll nach unten</span><svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+  </section>
+
+  <!-- ============================================================
+       DAS REZEPT – 7 Schritte
+       ============================================================ -->
+  <div id="rezept" class="recipe">
+
+    <!-- ===================== SCHRITT 1 ===================== -->
+    <section class="step" id="schritt-1" data-step="1" aria-labelledby="s1-t">
+      <div class="step-inner">
+        <div class="step-copy">
+          <span class="step-num" aria-hidden="true">01</span>
+          <p class="step-kicker">Schritt 1 von 7</p>
+          <h2 class="step-title" id="s1-t">Schlagen die Eier auf.</h2>
+          <p class="step-hint">Klick auf die Eier:</p>
+        </div>
+        <div class="step-stage">
+          <div class="stage">
+            <svg class="scene" viewBox="0 0 400 320" role="img" aria-label="Eine Schüssel und zwei Eier">
+              <ellipse cx="200" cy="302" rx="118" ry="11" fill="#E9D3A2" opacity=".55"/>
+              <ellipse cx="200" cy="180" rx="130" ry="30" fill="#EBDDBE"/>
+              <g clip-path="url(#clip-bowl)">
+                <g transform="translate(176,190)"><g class="a" id="yolk-a" opacity="0">
+                  <ellipse rx="30" ry="11" fill="#FFFCF2"/><ellipse cx="2" cy="-2" rx="11" ry="7.5" fill="#FFB300"/><ellipse cx="-1" cy="-4.5" rx="3.5" ry="2" fill="#FFE08A"/>
+                </g></g>
+                <g transform="translate(228,185)"><g class="a" id="yolk-b" opacity="0">
+                  <ellipse rx="28" ry="10" fill="#FFFCF2"/><ellipse cx="-2" cy="-2" rx="11" ry="7.5" fill="#FFB300"/><ellipse cx="-5" cy="-4.5" rx="3.5" ry="2" fill="#FFE08A"/>
+                </g></g>
+              </g>
+              <path d="M70,180 A130,30 0 0 0 330,180 Q327,294 200,296 Q73,294 70,180Z" fill="url(#g-bowl)" stroke="#E2CC9C" stroke-width="3"/>
+              <path d="M79,222 Q200,262 321,222 L316,238 Q200,278 84,238Z" fill="#FFD54F"/>
+              <ellipse cx="200" cy="180" rx="130" ry="30" fill="none" stroke="#E2CC9C" stroke-width="4"/>
+
+              <g transform="translate(150,74)"><g class="tap" id="egg-a" data-tap="ei-a"><g class="a egg-move">
+                <rect x="-40" y="-46" width="80" height="94" fill="transparent"/>
+                <g class="a egg-top">
+                  <path d="M30,4 L22,-2 L14,6 L6,-2 L-2,6 L-10,-2 L-18,6 L-26,-2 L-30,4 C-30,-8 -20,-34 0,-34 C20,-34 30,-8 30,4Z" fill="#FFF4E0" stroke="#D9B98A" stroke-width="2.5" stroke-linejoin="round"/>
+                  <ellipse cx="-10" cy="-16" rx="5" ry="9" fill="#FFFFFF" opacity=".8"/>
+                </g>
+                <path class="a egg-bot" d="M-30,4 L-26,-2 L-18,6 L-10,-2 L-2,6 L6,-2 L14,6 L22,-2 L30,4 C30,26 16,38 0,38 C-16,38 -30,26 -30,4Z" fill="#FFF4E0" stroke="#D9B98A" stroke-width="2.5" stroke-linejoin="round"/>
+              </g></g></g>
+              <g transform="translate(252,70)"><g class="tap" id="egg-b" data-tap="ei-b"><g class="a egg-move">
+                <rect x="-40" y="-46" width="80" height="94" fill="transparent"/>
+                <g class="a egg-top">
+                  <path d="M30,4 L22,-2 L14,6 L6,-2 L-2,6 L-10,-2 L-18,6 L-26,-2 L-30,4 C-30,-8 -20,-34 0,-34 C20,-34 30,-8 30,4Z" fill="#F8E6C8" stroke="#D2AE7C" stroke-width="2.5" stroke-linejoin="round"/>
+                  <ellipse cx="-10" cy="-16" rx="5" ry="9" fill="#FFFFFF" opacity=".7"/>
+                </g>
+                <path class="a egg-bot" d="M-30,4 L-26,-2 L-18,6 L-10,-2 L-2,6 L6,-2 L14,6 L22,-2 L30,4 C30,26 16,38 0,38 C-16,38 -30,26 -30,4Z" fill="#F8E6C8" stroke="#D2AE7C" stroke-width="2.5" stroke-linejoin="round"/>
+              </g></g></g>
+            </svg>
+            <p class="stage-badge" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg> Geschafft!</p>
+          </div>
+        </div>
+        <div class="step-actions">
+          <div class="step-controls">
+            <button class="btn btn-primary action-btn" type="button">Dann</button>
+            <ol class="step-dots" aria-hidden="true"><li></li><li></li></ol>
+          </div>
+          <p class="step-status" role="status"></p>
+          <div class="step-card" data-card="1" hidden>
+            <div class="card-thumb" aria-hidden="true"><svg class="i"><use href="#i-camera"/></svg></div>
+            <div class="card-body">
+              <p class="card-kicker">Seite 1</p>
+              <h3 class="card-title"></h3>
+              <div class="card-actions">
+                <button class="btn btn-primary" type="button" data-open-page="1">Liest das Seit <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <a class="next-link" href="#schritt-2">Schritt 2 <svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCHRITT 2 ===================== -->
+    <section class="step" id="schritt-2" data-step="2" aria-labelledby="s2-t">
+      <div class="step-inner">
+        <div class="step-copy">
+          <span class="step-num" aria-hidden="true">02</span>
+          <p class="step-kicker">Schritt 2 von 7</p>
+          <h2 class="step-title" id="s2-t">Rühren Mehl und Zucker um.</h2>
+          <p class="step-hint">Setzt Mehl und Zucker in die Schüssel, dann rührst!</p>
+        </div>
+        <div class="step-stage">
+          <div class="stage">
+            <svg class="scene" viewBox="0 0 400 320" role="img" aria-label="Eine Schüssel mit Eiern, eine Tüte Mehl, ein Glas Zucker und ein Schneebesen">
+              <ellipse cx="200" cy="302" rx="118" ry="11" fill="#E9D3A2" opacity=".55"/>
+              <ellipse cx="200" cy="180" rx="130" ry="30" fill="#EBDDBE"/>
+              <g clip-path="url(#clip-bowl)">
+                <g transform="translate(176,190)"><ellipse rx="30" ry="11" fill="#FFFCF2"/><ellipse cx="2" cy="-2" rx="11" ry="7.5" fill="#FFB300"/></g>
+                <g transform="translate(228,185)"><ellipse rx="28" ry="10" fill="#FFFCF2"/><ellipse cx="-2" cy="-2" rx="11" ry="7.5" fill="#FFB300"/></g>
+                <g transform="translate(160,184)"><g class="a" id="flour-mound" opacity="0">
+                  <ellipse rx="42" ry="13" fill="#FFFFFF" stroke="#EFE4CF" stroke-width="1.5"/><ellipse cy="-4" rx="24" ry="8" fill="#FBF7EE"/>
+                </g></g>
+                <g transform="translate(236,190)"><g class="a" id="sugar-pile" opacity="0" fill="#FFFFFF" stroke="#E6D7B8" stroke-width="1">
+                  <ellipse rx="28" ry="8" fill="#FFFDF7"/>
+                  <rect x="-14" y="-6" width="5" height="5" transform="rotate(20)"/><rect x="2" y="-4" width="5" height="5" transform="rotate(-15)"/><rect x="12" y="-1" width="4" height="4"/><rect x="-4" y="1" width="4" height="4" transform="rotate(35)"/>
+                </g></g>
+                <ellipse id="mix" class="a" cx="200" cy="186" rx="130" ry="30" fill="url(#g-batter)" opacity="0"/>
+                <path id="mix-swirl" d="M150,186 C160,174 240,174 250,186 C240,196 172,198 176,188 C182,180 222,180 226,188" fill="none" stroke="#E2B65A" stroke-width="3" stroke-linecap="round" opacity="0"/>
+              </g>
+              <!-- hintere Kante der Schüssel: vor dem Schneebesen zeichnen, damit er davor steht -->
+              <path d="M70,180 A130,30 0 0 1 330,180" fill="none" stroke="#E2CC9C" stroke-width="4"/>
+              <g transform="translate(205,40)"><g class="tap" data-tap="ruehren" id="whisk"><g class="a whisk-anim">
+                <rect x="-30" y="-14" width="60" height="150" fill="transparent"/>
+                <rect x="-7" y="-10" width="14" height="58" rx="7" fill="#E89B1E" stroke="#B9732C" stroke-width="2"/>
+                <g fill="none" stroke="#8F959B" stroke-width="3">
+                  <path d="M-4,46 C-30,80 -26,130 0,140 C26,130 30,80 4,46"/>
+                  <path d="M-2,46 C-16,80 -14,128 0,140 C14,128 16,80 2,46"/>
+                  <path d="M0,46 L0,140"/>
+                </g>
+              </g></g></g>
+              <path d="M70,180 A130,30 0 0 0 330,180 Q327,294 200,296 Q73,294 70,180Z" fill="url(#g-bowl)" stroke="#E2CC9C" stroke-width="3"/>
+              <path d="M79,222 Q200,262 321,222 L316,238 Q200,278 84,238Z" fill="#FFD54F"/>
+              <path d="M70,180 A130,30 0 0 0 330,180" fill="none" stroke="#E2CC9C" stroke-width="4"/>
+
+              <g transform="translate(78,86)"><g class="tap" data-tap="mehl" id="flour-bag"><g class="a tilt">
+                <path d="M-38,-40 L38,-40 L44,46 Q0,54 -44,46 Z" fill="#FFFDF6" stroke="#D9C39A" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M-38,-40 L-30,-54 L-14,-44 L0,-56 L14,-44 L30,-54 L38,-40" fill="#FFFDF6" stroke="#D9C39A" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="-31" y="-12" width="62" height="27" rx="7" fill="#FFD54F"/>
+                <text x="0" y="7" text-anchor="middle" class="svg-label" font-size="16">MEHL</text>
+              </g></g></g>
+              <g transform="translate(322,88)"><g class="tap" data-tap="zucker" id="sugar-jar"><g class="a tilt">
+                <rect x="-32" y="-30" width="64" height="72" rx="13" fill="#FFFFFF" stroke="#D9C39A" stroke-width="2.5"/>
+                <rect x="-26" y="8" width="52" height="28" rx="8" fill="#F7EEDB"/>
+                <rect x="-36" y="-44" width="72" height="17" rx="6" fill="#E89B1E"/>
+                <rect x="-28" y="-18" width="56" height="21" rx="5" fill="#FFD54F"/>
+                <text x="0" y="-2" text-anchor="middle" class="svg-label" font-size="12.5">ZUCKER</text>
+              </g></g></g>
+              <g class="fx"></g>
+            </svg>
+            <p class="stage-badge" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg> Geschafft!</p>
+          </div>
+        </div>
+        <div class="step-actions">
+          <div class="step-controls">
+            <button class="btn btn-primary action-btn" type="button">Dann</button>
+            <ol class="step-dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+          </div>
+          <p class="step-status" role="status"></p>
+          <div class="step-card" data-card="2" hidden>
+            <div class="card-thumb" aria-hidden="true"><svg class="i"><use href="#i-camera"/></svg></div>
+            <div class="card-body">
+              <p class="card-kicker">Seite 2</p>
+              <h3 class="card-title"></h3>
+              <div class="card-actions">
+                <button class="btn btn-primary" type="button" data-open-page="2">Liest das Seit <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <a class="next-link" href="#schritt-3">Schritt 3 <svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCHRITT 3 ===================== -->
+    <section class="step" id="schritt-3" data-step="3" aria-labelledby="s3-t">
+      <div class="step-inner">
+        <div class="step-copy">
+          <span class="step-num" aria-hidden="true">03</span>
+          <p class="step-kicker">Schritt 3 von 7</p>
+          <h2 class="step-title" id="s3-t">Schokostückchen dazugeben</h2>
+          <p class="step-hint">Schüttel die Tüte über der Schüssel. Mehr Schoko ist immer gut!</p>
+        </div>
+        <div class="step-stage">
+          <div class="stage">
+            <svg class="scene" viewBox="0 0 400 320" role="img" aria-label="Eine Schüssel mit Teig und eine Tüte Schokostückchen">
+              <ellipse cx="200" cy="302" rx="118" ry="11" fill="#E9D3A2" opacity=".55"/>
+              <ellipse cx="200" cy="180" rx="130" ry="30" fill="#EBDDBE"/>
+              <g clip-path="url(#clip-bowl)">
+                <ellipse cx="200" cy="186" rx="130" ry="30" fill="url(#g-batter)"/>
+                <path d="M150,186 C160,174 240,174 250,186 C240,196 172,198 176,188 C182,180 222,180 226,188" fill="none" stroke="#E2B65A" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <path d="M70,180 A130,30 0 0 0 330,180 Q327,294 200,296 Q73,294 70,180Z" fill="url(#g-bowl)" stroke="#E2CC9C" stroke-width="3"/>
+              <path d="M79,222 Q200,262 321,222 L316,238 Q200,278 84,238Z" fill="#FFD54F"/>
+              <ellipse cx="200" cy="180" rx="130" ry="30" fill="none" stroke="#E2CC9C" stroke-width="4"/>
+              <g id="chips3"></g>
+              <g transform="translate(305,82)"><g class="tap" data-tap="schoko" id="chip-bag"><g class="a bag-anim">
+                <path d="M-36,-44 L36,-44 L42,46 Q0,54 -42,46 Z" fill="#8A4F24" stroke="#5A3214" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="-38" y="-54" width="76" height="14" rx="4" fill="#5A3214"/>
+                <rect x="-29" y="-20" width="58" height="40" rx="9" fill="#FFF4D6"/>
+                <text x="0" y="-3" text-anchor="middle" class="svg-label" font-size="13" fill="#5A3214">SCHOKO</text>
+                <g fill="#4A2A12"><path d="M-10,4 q3,6 3,8 a3.2,2.6 0 0 1 -6.4,0 q0,-2 3.4,-8z"/><path d="M0,3 q3,6 3,8 a3.2,2.6 0 0 1 -6.4,0 q0,-2 3.4,-8z"/><path d="M10,4 q3,6 3,8 a3.2,2.6 0 0 1 -6.4,0 q0,-2 3.4,-8z"/></g>
+              </g></g></g>
+            </svg>
+            <p class="stage-badge" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg> Geschafft!</p>
+          </div>
+        </div>
+        <div class="step-actions">
+          <div class="step-controls">
+            <button class="btn btn-primary action-btn" type="button">Dann</button>
+            <ol class="step-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+          </div>
+          <p class="step-status" role="status"></p>
+          <div class="step-card" data-card="3" hidden>
+            <div class="card-thumb" aria-hidden="true"><svg class="i"><use href="#i-camera"/></svg></div>
+            <div class="card-body">
+              <p class="card-kicker">Seite 3</p>
+              <h3 class="card-title"></h3>
+              <div class="card-actions">
+                <button class="btn btn-primary" type="button" data-open-page="3">Liest das Seit <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <a class="next-link" href="#schritt-4">Schritt 4 <svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCHRITT 4 ===================== -->
+    <section class="step" id="schritt-4" data-step="4" aria-labelledby="s4-t">
+      <div class="step-inner">
+        <div class="step-copy">
+          <span class="step-num" aria-hidden="true">04</span>
+          <p class="step-kicker">Schritt 4 von 7</p>
+          <h2 class="step-title" id="s4-t">Den Teig in die Pfanne gießen</h2>
+          <p class="step-hint">Halt den Knopf gedrückt (oder klick ein paar Mal), bis der Pfannkuchen schön rund ist.</p>
+        </div>
+        <div class="step-stage">
+          <div class="stage">
+            <svg class="scene" viewBox="0 0 400 320" role="img" aria-label="Eine Schüssel mit Teig über einer Pfanne">
+              <ellipse cx="200" cy="296" rx="140" ry="12" fill="#E9D3A2" opacity=".55"/>
+              <path d="M318,240 L386,226 a8,8 0 0 1 4,15 L322,258 Z" fill="#3A3634"/>
+              <ellipse cx="195" cy="250" rx="132" ry="42" fill="#3A3634"/>
+              <ellipse cx="195" cy="244" rx="128" ry="38" fill="#4A4643"/>
+              <ellipse cx="195" cy="246" rx="114" ry="32" fill="url(#g-pan)"/>
+              <g transform="translate(195,246)"><g class="a" id="pour-cake" style="transform:scale(0)">
+                <ellipse rx="86" ry="25" fill="url(#g-raw)"/>
+                <g fill="#5A3214"><circle cx="-40" cy="-6" r="3.2"/><circle cx="-12" cy="8" r="3.2"/><circle cx="18" cy="-10" r="3.2"/><circle cx="42" cy="6" r="3.2"/><circle cx="-56" cy="8" r="2.8"/><circle cx="58" cy="-6" r="2.8"/><circle cx="4" cy="-2" r="2.8"/></g>
+              </g></g>
+              <path id="pour-stream" d="M191,146 C195,180 197,212 195,240" fill="none" stroke="#F2D48A" stroke-width="12" stroke-linecap="round"/>
+              <g transform="translate(130,120) rotate(30) scale(.5) translate(-200,-200)">
+                <g class="tap" data-tap="giessen" id="pour-bowl">
+                  <ellipse cx="200" cy="180" rx="130" ry="30" fill="#EBDDBE"/>
+                  <g clip-path="url(#clip-bowl)"><ellipse cx="200" cy="186" rx="130" ry="30" fill="url(#g-batter)"/></g>
+                  <path d="M70,180 A130,30 0 0 0 330,180 Q327,294 200,296 Q73,294 70,180Z" fill="url(#g-bowl)" stroke="#E2CC9C" stroke-width="5"/>
+                  <path d="M79,222 Q200,262 321,222 L316,238 Q200,278 84,238Z" fill="#FFD54F"/>
+                  <ellipse cx="200" cy="180" rx="130" ry="30" fill="none" stroke="#E2CC9C" stroke-width="6"/>
+                </g>
+              </g>
+            </svg>
+            <p class="stage-badge" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg> Geschafft!</p>
+          </div>
+        </div>
+        <div class="step-actions">
+          <div class="step-controls">
+            <button class="btn btn-primary action-btn hold-btn" type="button">Dann</button>
+            <ol class="step-dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+          </div>
+          <p class="step-status" role="status"></p>
+          <div class="step-card" data-card="4" hidden>
+            <div class="card-thumb" aria-hidden="true"><svg class="i"><use href="#i-camera"/></svg></div>
+            <div class="card-body">
+              <p class="card-kicker">Seite 4</p>
+              <h3 class="card-title"></h3>
+              <div class="card-actions">
+                <button class="btn btn-primary" type="button" data-open-page="4">Liest das Seit <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <a class="next-link" href="#schritt-5">Schritt 5 <svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCHRITT 5 ===================== -->
+    <section class="step" id="schritt-5" data-step="5" aria-labelledby="s5-t">
+      <div class="step-inner">
+        <div class="step-copy">
+          <span class="step-num" aria-hidden="true">05</span>
+          <p class="step-kicker">Schritt 5 von 7</p>
+          <h2 class="step-title" id="s5-t">Den Pfannkuchen wenden</h2>
+          <p class="step-hint">Warte, bis kleine Bläschen kommen – dann schnell wenden!</p>
+        </div>
+        <div class="step-stage">
+          <div class="stage">
+            <svg class="scene" viewBox="0 0 400 320" role="img" aria-label="Ein Pfannkuchen in der Pfanne">
+              <ellipse cx="200" cy="296" rx="140" ry="12" fill="#E9D3A2" opacity=".55"/>
+              <g class="a" id="pan5">
+                <path d="M318,240 L386,226 a8,8 0 0 1 4,15 L322,258 Z" fill="#3A3634"/>
+                <ellipse cx="195" cy="250" rx="132" ry="42" fill="#3A3634"/>
+                <ellipse cx="195" cy="244" rx="128" ry="38" fill="#4A4643"/>
+                <ellipse cx="195" cy="246" rx="114" ry="32" fill="url(#g-pan)"/>
+              </g>
+              <g transform="translate(195,246)"><g class="tap" data-tap="wenden" id="flip-tap"><g class="a" id="flip-cake">
+                <rect x="-100" y="-60" width="200" height="100" fill="transparent"/>
+                <g class="side-raw">
+                  <ellipse rx="86" ry="25" fill="url(#g-raw)"/>
+                  <g fill="#5A3214"><circle cx="-40" cy="-6" r="3.2"/><circle cx="-12" cy="8" r="3.2"/><circle cx="18" cy="-10" r="3.2"/><circle cx="42" cy="6" r="3.2"/><circle cx="-56" cy="8" r="2.8"/><circle cx="58" cy="-6" r="2.8"/><circle cx="4" cy="-2" r="2.8"/></g>
+                  <g class="bubbles" fill="#FFF6DA" stroke="#DDB867" stroke-width="1.3">
+                    <circle class="a" cx="-62" cy="-4" r="3.5"/><circle class="a" cx="-30" cy="6" r="2.6"/><circle class="a" cx="-24" cy="-12" r="3.2"/>
+                    <circle class="a" cx="-2" cy="12" r="2.8"/><circle class="a" cx="10" cy="-6" r="3.6"/><circle class="a" cx="30" cy="10" r="2.6"/>
+                    <circle class="a" cx="34" cy="-12" r="3"/><circle class="a" cx="56" cy="2" r="3.4"/><circle class="a" cx="-46" cy="12" r="2.4"/><circle class="a" cx="70" cy="-8" r="2.2"/>
+                  </g>
+                </g>
+                <g class="side-gold" opacity="0">
+                  <ellipse rx="86" ry="25" fill="url(#g-cake)"/>
+                  <ellipse rx="54" ry="14" fill="#FAD37F" opacity=".4"/>
+                  <ellipse cx="-44" cy="-6" rx="9" ry="3.5" fill="#B86E24" opacity=".3"/>
+                  <ellipse cx="30" cy="9" rx="11" ry="3.5" fill="#B86E24" opacity=".25"/>
+                </g>
+              </g></g></g>
+            </svg>
+            <p class="stage-badge" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg> Geschafft!</p>
+          </div>
+        </div>
+        <div class="step-actions">
+          <div class="step-controls">
+            <button class="btn btn-primary action-btn" type="button" aria-disabled="true">Dann</button>
+            <ol class="step-dots" aria-hidden="true"><li></li></ol>
+          </div>
+          <p class="step-status" role="status"></p>
+          <div class="step-card" data-card="5" hidden>
+            <div class="card-thumb" aria-hidden="true"><svg class="i"><use href="#i-camera"/></svg></div>
+            <div class="card-body">
+              <p class="card-kicker">Seite 5</p>
+              <h3 class="card-title"></h3>
+              <div class="card-actions">
+                <button class="btn btn-primary" type="button" data-open-page="5">Liest das Seit <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <a class="next-link" href="#schritt-6">Schritt 6 <svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCHRITT 6 ===================== -->
+    <section class="step" id="schritt-6" data-step="6" aria-labelledby="s6-t">
+      <div class="step-inner">
+        <div class="step-copy">
+          <span class="step-num" aria-hidden="true">06</span>
+          <p class="step-kicker">Schritt 6 von 7</p>
+          <h2 class="step-title" id="s6-t">Ab auf den Teller</h2>
+          <p class="step-hint">Klick auf die Pfanne und leg den Pfannkuchen auf den Teller.</p>
+        </div>
+        <div class="step-stage">
+          <div class="stage">
+            <svg class="scene" viewBox="0 0 400 320" role="img" aria-label="Ein goldbrauner Pfannkuchen in der Pfanne und ein leerer Teller">
+              <ellipse cx="200" cy="296" rx="170" ry="12" fill="#E9D3A2" opacity=".55"/>
+              <g transform="translate(292,248)">
+                <ellipse rx="100" ry="32" fill="#FFFFFF" stroke="#E6D3A8" stroke-width="2"/>
+                <ellipse rx="90" ry="27" fill="none" stroke="#FFD54F" stroke-width="4"/>
+                <ellipse cy="2" rx="64" ry="18" fill="#FBF5E6"/>
+              </g>
+              <g class="tap" data-tap="teller" id="pan6-tap">
+                <g class="a" id="pan6">
+                  <path d="M48,250 L12,280 a7,7 0 0 0 9,10 L58,266 Z" fill="#3A3634"/>
+                  <ellipse cx="128" cy="242" rx="104" ry="34" fill="#3A3634"/>
+                  <ellipse cx="128" cy="237" rx="100" ry="31" fill="#4A4643"/>
+                  <ellipse cx="128" cy="239" rx="88" ry="25" fill="url(#g-pan)"/>
+                </g>
+              </g>
+              <g transform="translate(128,228)"><g class="a" id="move-cake">
+                <path d="M-68,0 L-68,11 A68,20 0 0 0 68,11 L68,0 A68,20 0 0 1 -68,0Z" fill="#C9802F"/>
+                <ellipse rx="68" ry="20" fill="url(#g-cake)"/>
+                <ellipse rx="42" ry="11" fill="#FAD37F" opacity=".4"/>
+                <ellipse cx="-30" cy="-5" rx="8" ry="3" fill="#B86E24" opacity=".3"/>
+              </g></g>
+            </svg>
+            <p class="stage-badge" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg> Geschafft!</p>
+          </div>
+        </div>
+        <div class="step-actions">
+          <div class="step-controls">
+            <button class="btn btn-primary action-btn" type="button">Dann</button>
+            <ol class="step-dots" aria-hidden="true"><li></li></ol>
+          </div>
+          <p class="step-status" role="status"></p>
+          <div class="step-card" data-card="6" hidden>
+            <div class="card-thumb" aria-hidden="true"><svg class="i"><use href="#i-camera"/></svg></div>
+            <div class="card-body">
+              <p class="card-kicker">Seite 6</p>
+              <h3 class="card-title"></h3>
+              <div class="card-actions">
+                <button class="btn btn-primary" type="button" data-open-page="6">Liest das Seit <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <a class="next-link" href="#schritt-7">Schritt 7 <svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCHRITT 7 ===================== -->
+    <section class="step" id="schritt-7" data-step="7" aria-labelledby="s7-t">
+      <div class="step-inner">
+        <div class="step-copy">
+          <span class="step-num" aria-hidden="true">07</span>
+          <p class="step-kicker">Schritt 7 von 7</p>
+          <h2 class="step-title" id="s7-t">Butter und Sirup</h2>
+          <p class="step-hint">Zum Schluss: Butter drauf und Sirup drüber. Fertig!</p>
+        </div>
+        <div class="step-stage">
+          <div class="stage">
+            <svg class="scene" viewBox="0 0 400 320" role="img" aria-label="Ein Pfannkuchen auf dem Teller, daneben Butter und eine Flasche Ahornsirup">
+              <ellipse cx="200" cy="298" rx="150" ry="12" fill="#E9D3A2" opacity=".55"/>
+              <g transform="translate(200,256)">
+                <ellipse rx="128" ry="38" fill="#FFFFFF" stroke="#E6D3A8" stroke-width="2"/>
+                <ellipse rx="116" ry="32" fill="none" stroke="#FFD54F" stroke-width="4"/>
+              </g>
+              <g transform="translate(200,228)">
+                <path d="M-86,0 L-86,14 A86,25 0 0 0 86,14 L86,0 A86,25 0 0 1 -86,0Z" fill="#C9802F"/>
+                <ellipse rx="86" ry="25" fill="url(#g-cake)"/>
+                <ellipse rx="54" ry="14" fill="#FAD37F" opacity=".4"/>
+                <ellipse cx="-44" cy="-6" rx="9" ry="3.5" fill="#B86E24" opacity=".3"/>
+                <ellipse cx="30" cy="9" rx="11" ry="3.5" fill="#B86E24" opacity=".25"/>
+              </g>
+              <g transform="translate(200,226)"><use href="#syrup-pool" class="a" id="syrup7" fill="url(#g-syrup)" opacity="0"/></g>
+              <g transform="translate(200,222)"><ellipse class="a" id="butter-pool" rx="30" ry="8" fill="#FFE27A" opacity="0"/></g>
+              <path id="syrup-stream" d="M241,124 C236,160 214,190 205,214" fill="none" stroke="#9A4F15" stroke-width="7" stroke-linecap="round" opacity="0"/>
+
+              <g transform="translate(64,128)">
+                <ellipse cy="14" rx="46" ry="13" fill="#FFFFFF" stroke="#E6D3A8" stroke-width="2"/>
+              </g>
+              <g transform="translate(64,126)"><g class="tap" data-tap="butter" id="butter7"><g class="a butter-anim">
+                <rect x="-36" y="-30" width="72" height="56" fill="transparent"/>
+                <rect x="-22" y="-12" width="44" height="24" rx="5" fill="#FFE07A" stroke="#E8B54A" stroke-width="1.5"/>
+                <rect x="-22" y="-12" width="44" height="9" rx="4" fill="#FFF0B3"/>
+              </g></g></g>
+
+              <g transform="translate(332,96)"><g class="tap" data-tap="sirup" id="bottle7"><g class="a bottle-anim">
+                <rect x="-34" y="-66" width="68" height="128" fill="transparent"/>
+                <rect x="-8" y="-62" width="16" height="12" rx="3" fill="#E89B1E"/>
+                <path d="M-8,-50 L8,-50 L10,-34 Q26,-28 26,-12 L26,46 Q26,56 16,56 L-16,56 Q-26,56 -26,46 L-26,-12 Q-26,-28 -10,-34 Z" fill="url(#g-syrup)" stroke="#5E2D0A" stroke-width="2"/>
+                <rect x="-20" y="2" width="40" height="30" rx="6" fill="#FFF4D6"/>
+                <text x="0" y="22" text-anchor="middle" class="svg-label" font-size="11.5" fill="#7A3A0E">SIRUP</text>
+                <path d="M-18,-20 Q-18,-6 -18,40" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".35" fill="none"/>
+              </g></g></g>
+
+              <g class="sparkles" fill="#FFC107">
+                <path d="M110,170 l4,10 10,4 -10,4 -4,10 -4,-10 -10,-4 10,-4z"/>
+                <path d="M300,176 l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3z"/>
+                <path d="M262,140 l2.5,6 6,2.5 -6,2.5 -2.5,6 -2.5,-6 -6,-2.5 6,-2.5z"/>
+                <path d="M140,128 l2.5,6 6,2.5 -6,2.5 -2.5,6 -2.5,-6 -6,-2.5 6,-2.5z"/>
+              </g>
+            </svg>
+            <p class="stage-badge" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg> Fertig!</p>
+          </div>
+        </div>
+        <div class="step-actions">
+          <div class="step-controls">
+            <button class="btn btn-primary action-btn" type="button">Dann</button>
+            <ol class="step-dots" aria-hidden="true"><li></li><li></li></ol>
+          </div>
+          <p class="step-status" role="status"></p>
+          <div class="step-card" data-card="7" hidden>
+            <div class="card-thumb" aria-hidden="true"><svg class="i"><use href="#i-camera"/></svg></div>
+            <div class="card-body">
+              <p class="card-kicker">Seite 7</p>
+              <h3 class="card-title"></h3>
+              <div class="card-actions">
+                <button class="btn btn-primary" type="button" data-open-page="7">Liest das Seit <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <a class="next-link" href="#alle-seiten">Zum fertigen Pfannkuchen <svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       FINALE – alle Seiten auf einen Blick
+       ============================================================ -->
+  <section class="finale" id="alle-seiten" aria-labelledby="finale-title">
+    <div class="finale-head">
+      <svg class="finale-art" viewBox="0 0 400 300" role="img" aria-label="Der fertige Pfannkuchen-Stapel">
+        <ellipse cx="200" cy="280" rx="165" ry="12" fill="#E9D3A2" opacity=".55"/>
+        <ellipse cx="200" cy="250" rx="172" ry="42" fill="#FFFFFF" stroke="#E6D3A8" stroke-width="2"/>
+        <ellipse cx="200" cy="246" rx="150" ry="33" fill="none" stroke="#FFD54F" stroke-width="5"/>
+        <use href="#cake-l" x="200" y="220"/>
+        <use href="#cake-l" x="200" y="192"/>
+        <use href="#cake-l" x="200" y="164"/>
+        <use href="#syrup-pool" transform="translate(200,164) scale(1.6,1.3)" fill="url(#g-syrup)" opacity=".92"/>
+        <g transform="translate(200,152)">
+          <rect x="-24" y="-13" width="48" height="24" rx="5" fill="#FFE07A" stroke="#E8B54A" stroke-width="1.5"/>
+          <rect x="-24" y="-13" width="48" height="9" rx="4" fill="#FFF0B3"/>
+        </g>
+      </svg>
+      <p class="hand">Danke fürs Mitbacken!</p>
+      <h2 id="finale-title" class="finale-title">Guten Appetit!</h2>
+      <p class="finale-lede">Hier ist das ganze Rezept auf einen Blick. Klick auf eine Karte und lies die Seite.</p>
+    </div>
+
+    <ol class="finale-grid">
+      <li><button class="mini-card" type="button" data-open-page="1" data-card="1"><span class="mini-num">1</span><span class="mini-step">Die Eier</span><span class="card-title"></span><span class="card-teaser"></span></button></li>
+      <li><button class="mini-card" type="button" data-open-page="2" data-card="2"><span class="mini-num">2</span><span class="mini-step">Mehl &amp; Zucker</span><span class="card-title"></span><span class="card-teaser"></span></button></li>
+      <li><button class="mini-card" type="button" data-open-page="3" data-card="3"><span class="mini-num">3</span><span class="mini-step">Schokostückchen</span><span class="card-title"></span><span class="card-teaser"></span></button></li>
+      <li><button class="mini-card" type="button" data-open-page="4" data-card="4"><span class="mini-num">4</span><span class="mini-step">Teig gießen</span><span class="card-title"></span><span class="card-teaser"></span></button></li>
+      <li><button class="mini-card" type="button" data-open-page="5" data-card="5"><span class="mini-num">5</span><span class="mini-step">Wenden</span><span class="card-title"></span><span class="card-teaser"></span></button></li>
+      <li><button class="mini-card" type="button" data-open-page="6" data-card="6"><span class="mini-num">6</span><span class="mini-step">Auf den Teller</span><span class="card-title"></span><span class="card-teaser"></span></button></li>
+      <li><button class="mini-card" type="button" data-open-page="7" data-card="7"><span class="mini-num">7</span><span class="mini-step">Butter &amp; Sirup</span><span class="card-title"></span><span class="card-teaser"></span></button></li>
+      <li><button class="mini-card is-extra" type="button" data-open-page="8" data-card="8"><span class="mini-num">+</span><span class="mini-step">Nachschlag</span><span class="card-title"></span><span class="card-teaser"></span></button></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><span class="ph-inline">[Kursname, z. B. Deutsch 1]</span> · <span class="ph-inline">[Universität]</span> · Herbst 2026</p>
+  <p>Website von Nora Broering</p>
+</footer>
+
+<!-- ============================================================
+     SEITEN-FENSTER (öffnet sich nach jedem Schritt)
+     ============================================================ -->
+<dialog class="page-dialog" id="page-dialog" aria-labelledby="page-dialog-title">
+  <div class="dlg-panel">
+    <div class="dlg-bar">
+      <p class="dlg-crumb" id="dlg-crumb"></p>
+      <button class="dlg-close" type="button" aria-label="Seite schließen"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav class="dlg-tabs" aria-label="Seiten">
+      <button type="button" data-goto="1">1</button>
+      <button type="button" data-goto="2">2</button>
+      <button type="button" data-goto="3">3</button>
+      <button type="button" data-goto="4">4</button>
+      <button type="button" data-goto="5">5</button>
+      <button type="button" data-goto="6">6</button>
+      <button type="button" data-goto="7">7</button>
+      <button type="button" data-goto="8" aria-label="Nachschlag">+</button>
+    </nav>
+    <div class="dlg-body">
+      <article class="page" id="dlg-content"></article>
+      <div class="dlg-foot">
+        <button class="btn btn-ghost" type="button" data-dlg="prev"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg> <span>Zurück</span></button>
+        <button class="btn btn-primary" type="button" data-dlg="bake">Backen <svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+        <button class="btn btn-ghost" type="button" data-dlg="next"><span>Weiter</span> <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ================================================================
+     INHALT DER SEITEN
+     Jede <template> ist eine Seite. data-title = Titel, data-teaser = kurzer
+     Satz für die Karte, data-crumb = Zeile oben im Fenster.
+     Alles mit class="ph" / "ph-inline" ist ein Platzhalter.
+     Fotos: <div class="photo-ph"> durch <img src="images/…" alt="…"> ersetzen.
+     ================================================================ -->
+
+<!-- ===== SEITE 1 · Wer bin ich? (Kapitel 1) ===== -->
+<template data-page="1" data-title="Wer bin ich?" data-teaser="Hallo! Hier stelle ich mich vor." data-crumb="Schritt 1 · Die Eier · Kapitel 1">
+  <header class="pg-hero">
+    <p class="pg-kicker">Kapitel 1</p>
+    <h2 class="pg-title">Wer bin ich?</h2>
+    <p class="pg-lede">Hallo! Ich heiße Nora. Ich bin ein Student an der Universität von Pittsburgh.</p>
+  </header>
+  <div class="pg-split">
+    <figure class="photo">
+      <img src="images/1-ich.jpg" alt="Ich und meine Schwester im Kimono in Japan" width="768" height="1024" style="--ar: 3 / 4">
+      <figcaption>Meine Schwester und mich reisen in Japan</figcaption>
+    </figure>
+    <div>
+      <h3>Steckbrief</h3>
+      <dl class="facts">
+        <div><dt>Name</dt><dd>Nora Broering</dd></div>
+        <div><dt>Alter</dt><dd>20 Jahre alt</dd></div>
+        <div><dt>Ich komme aus</dt><dd>New Jersey</dd></div>
+        <div><dt>Ich wohne in</dt><dd>Pittsburgh</dd></div>
+        <div><dt>Ich studiere</dt><dd>Politikwissenschaft</dd></div>
+        <div><dt>Meine Hobbys</dt><dd>lesen, kochen und resien</dd></div>
+        <div><dt>Ich spreche</dt><dd>Englisch und ein bisschen Deutsch</dd></div>
+      </dl>
+    </div>
+  </div>
+  <section class="pg-section">
+    <h3>Mehr über mich</h3>
+    <div class="pg-row">
+    <p>Ich habe drei Person in meine Familie. Mein Vater wohnt im New York und meine Schwester wohnt im Pennsylvania. Meine Mutter wohnt im New Jersey mit unser Hunde. Unser Hunde heißen Bowie und Ruby. Im meine Freizeit ich liebe lesen. Mein Lieblingsbuch ist „The Princess Bride“.</p>
+      <figure class="photo">
+        <img src="images/1-familie.jpg" alt="Ich mit unserem Hund Ruby im Herbst" width="1120" height="1400" loading="lazy" style="--ar: 4 / 5">
+        <figcaption>Meine Hund Ruby und mich</figcaption>
+      </figure>
+    </div>
+    <div class="pg-row is-flipped">
+      <p>Ich lerne Deutsch weil mein Freund kommt aus Deutschland. Ich möchte mit er und sein Familie sprechen.</p>
+      <figure class="photo">
+        <img src="images/1-deutsch.jpg" alt="Ich und mein Freund vor der Burg Königstein im Taunus" width="768" height="1024" loading="lazy" style="--ar: 3 / 4">
+        <figcaption>Mein Freund und mich im Königstein im Taunus, Deutschland</figcaption>
+      </figure>
+    </div>
+  </section>
+</template>
+
+<!-- ===== SEITE 2 · Meine VIP (Kapitel 1) ===== -->
+<template data-page="2" data-title="Meine VIP" data-teaser="Eine sehr wichtige Person in meinem Leben." data-crumb="Schritt 2 · Mehl &amp; Zucker · Kapitel 1">
+  <header class="pg-hero">
+    <p class="pg-kicker">Kapitel 1</p>
+    <h2 class="pg-title">Meine VIP</h2>
+    <p class="pg-lede">Meine VIP ist mein Vater. Er ist ein wunderbarer Vater und Mentor für mich.</p>
+  </header>
+  <div class="pg-split">
+    <figure class="photo">
+      <img src="images/2-vip.jpg" alt="Mein Vater mit mir und meiner Schwester am Strand" width="360" height="540" style="--ar: 2 / 3">
+      <figcaption>Mein Vater, meine Schwester und mir am der Strand.</figcaption>
+    </figure>
+    <div>
+      <h3>Porträt</h3>
+      <dl class="facts">
+        <div><dt>Name</dt><dd>Dave Broering</dd></div>
+        <div><dt>Wer ist das?</dt><dd>Vater</dd></div>
+        <div><dt>Alter</dt><dd>51</dd></div>
+        <div><dt>Wohnt in</dt><dd>Manhattan, New York</dd></div>
+        <div><dt>Er ist</dt><dd>ehrgeizig, kreativ, und schlau</dd></div>
+      </dl>
+    </div>
+  </div>
+  <section class="pg-section">
+    <h3>Warum ist die Person wichtig für mich?</h3>
+    <p>Mein Vater und ich machen Hobby gern zusammen. Wir kochen gern und unser Lieblingsküche ist die japanische Küche. Auch wir lesen gern und wir haben das gleiche Lieblingsbuch. Heute wir arbeiten zusammen. Er lehrt mich über das Geschäft und die Technologie.</p>
+  </section>
+  <aside class="vocab">
+    <h3>Neue Wort</h3>
+    <dl class="facts">
+      <div><dt>ehrgeizig</dt><dd>ambitious</dd></div>
+      <div><dt>schlau</dt><dd>smart</dd></div>
+      <div><dt>wunderbarer</dt><dd>wonderful</dd></div>
+      <div><dt>das Geschäft</dt><dd>Business</dd></div>
+    </dl>
+  </aside>
+</template>
+
+<!-- ===== SEITE 3 · Kleidung und Klima (Kapitel 2) ===== -->
+<template data-page="3" data-title="Kleidung und Klima" data-teaser="Was ziehe ich an – und wie ist das Wetter in Pittsburgh?" data-crumb="Schritt 3 · Schokostückchen · Kapitel 2">
+  <header class="pg-hero">
+    <p class="pg-kicker">Kapitel 2</p>
+    <h2 class="pg-title">Kleidung und Klima</h2>
+    <p class="pg-lede">Das Wetter in Pittsburgh nicht oft das Gleiche. Du musst haben viele andere Kleidung hier weil schnell die Temperatur kann umschalten.</p>
+  </header>
+  <section class="pg-section">
+    <h3>Das Wetter in Pittsburgh</h3>
+    <div class="seasons">
+      <article class="season">
+        <img src="images/3-winter.jpg?v=3" alt="Ich und eine Freundin mit Winterjacken im Schnee" width="768" height="1024" style="--ar: 3 / 4">
+        <h4>Im Winter</h4>
+        <p>Im winter, Pittsburgh ist sehr kalt. Es gibt Schnee, Regen, und selten Sonnig. Es sind zwischen 45 Grad und 10 Grad Fahrenheit. Ich trage einen Mantel, einen Schal, einen Hemd, Stiefel, und Jeans.</p>
+      </article>
+      <article class="season">
+        <img src="images/3-fruehling.jpg?v=2" alt="Ich mit vier Freundinnen auf einer Wiese in Pittsburgh" width="768" height="1024" style="--ar: 3 / 4">
+        <h4>Im Frühling</h4>
+        <p>Im Frühling, Pittsburgh ist etwas wärmer als Winter. Es gibt mehr sonnig aber es regnet viel. Es sind zwischen 29 Grad und 74 Grad Fahrenheit. Ich trage spaß Outfits im Frühling beginnen.</p>
+      </article>
+      <article class="season">
+        <img src="images/3-sommer.jpg" alt="Ich im Sommer mit einem Kleid am Wasser" width="768" height="1024" style="--ar: 3 / 4">
+        <h4>Im Sommer</h4>
+        <p>Im Sommer, Pittsburgh ist sehr Warm und ist oft sonnig. Die Temperatur ist sehr heißen. Ich trage ein Kleid mit ein paar Sandalen. Ich besuche gern auf der Strand in der Sommer.</p>
+      </article>
+      <article class="season">
+        <img src="images/3-herbst.jpg" alt="Ich und eine Freundin mit Strickjacken auf einer roten Veranda" width="768" height="809" style="--ar: 3 / 4">
+        <h4>Im Herbst</h4>
+        <p>Herbst ist meine Lieblingsjahreszeit. Ich sehe gern die bunten Blätter an. Ich backe gern die Pastete und die Kekse auch. Ich trage ein Pullover mit einen Rock oder eine Hose im Herbst.</p>
+      </article>
+    </div>
+  </section>
+  <aside class="vocab">
+    <h3>Neue Wort</h3>
+    <dl class="facts">
+      <div><dt>das paar Sandalen</dt><dd>Sandals</dd></div>
+      <div><dt>besuchen</dt><dd>to travel</dd></div>
+      <div><dt>bunten</dt><dd>colorful</dd></div>
+      <div><dt>die Blätter</dt><dd>leaves</dd></div>
+      <div><dt>die Pastete</dt><dd>pie</dd></div>
+    </dl>
+  </aside>
+</template>
+
+<!-- ===== SEITE 4 · Was ich esse? (Kapitel 3) ===== -->
+<template data-page="4" data-title="Was ich esse?" data-teaser="Mein Essen, die Mensa und Essen in Pittsburgh." data-crumb="Schritt 4 · Teig gießen · Kapitel 3">
+  <header class="pg-hero">
+    <p class="pg-kicker">Kapitel 3</p>
+    <h2 class="pg-title">Was ich esse?</h2>
+    <p class="pg-lede">Das Essen ist ein wichtig Teil von mein Leben. Ich koche und backe sehr gerne besonders mit meine Familie und meine Freunde.</p>
+  </header>
+  <div class="two-col">
+    <div class="list-card is-yes">
+      <h3><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Ich esse gern:</h3>
+      <ul><li>Obst</li><li>Gemüse</li><li>das Hähnchen</li><li>der Fisch</li></ul>
+    </div>
+    <div class="list-card is-no">
+      <h3><svg class="i" aria-hidden="true"><use href="#i-x"/></svg> Ich esse nicht gern:</h3>
+      <ul><li>das Rindfleisch</li><li>das Hackfleisch</li><li>sehr süßes Essen</li></ul>
+    </div>
+  </div>
+  <section class="pg-section">
+    <h3>Was ich nicht essen kann:</h3>
+    <p>Ich habe eine Allergie gegen alle Fleisch von der Paarhufer. Ich bin traurig weil ich mag die Currywurst oder das Schnitzel essen.</p>
+  </section>
+  <section class="pg-section">
+    <h3>Was essen Menschen in Pittsburgh?</h3>
+    <p>Meine Mitbewohnerinnen und ich kochen zusammen fast jeder nacht. Wir mögen gesund essen kochen und wir kaufen unser Lebensmittel zusammen. Wir mögen Trader Joes oder Target.</p>
+    <div class="seasons made">
+      <article class="season">
+        <div class="photo-ph" style="--ar: 4 / 3"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Foto 1</span><code>images/4-gemacht-1.jpg</code></div>
+        <h4><span class="ph-inline">Was ist das?</span></h4>
+        <p class="ph">A few sentences about this dish: what it is, who you made it with, how it tasted.</p>
+      </article>
+      <article class="season">
+        <div class="photo-ph" style="--ar: 4 / 3"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Foto 2</span><code>images/4-gemacht-2.jpg</code></div>
+        <h4><span class="ph-inline">Was ist das?</span></h4>
+        <p class="ph">A few sentences about this dish: what it is, who you made it with, how it tasted.</p>
+      </article>
+    </div>
+  </section>
+  <section class="pg-section">
+    <h3>Essen und Reisen</h3>
+    <div class="seasons">
+      <article class="season">
+        <div class="photo-ph" style="--ar: 4 / 3"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Essen 1</span><code>images/4-reise-1.jpg</code></div>
+        <h4><span class="ph-inline">Wo war ich?</span></h4>
+        <p class="ph">What food is this, and tell about the trip where you ate it.</p>
+      </article>
+      <article class="season">
+        <div class="photo-ph" style="--ar: 4 / 3"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Essen 2</span><code>images/4-reise-2.jpg</code></div>
+        <h4><span class="ph-inline">Wo war ich?</span></h4>
+        <p class="ph">What food is this, and tell about the trip where you ate it.</p>
+      </article>
+      <article class="season">
+        <div class="photo-ph" style="--ar: 4 / 3"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Essen 3</span><code>images/4-reise-3.jpg</code></div>
+        <h4><span class="ph-inline">Wo war ich?</span></h4>
+        <p class="ph">What food is this, and tell about the trip where you ate it.</p>
+      </article>
+      <article class="season">
+        <div class="photo-ph" style="--ar: 4 / 3"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Essen 4</span><code>images/4-reise-4.jpg</code></div>
+        <h4><span class="ph-inline">Wo war ich?</span></h4>
+        <p class="ph">What food is this, and tell about the trip where you ate it.</p>
+      </article>
+    </div>
+  </section>
+  <aside class="vocab">
+    <h3>Neue Wort</h3>
+    <p class="ph">Optional: food words from Kapitel 3.</p>
+  </aside>
+</template>
+
+<!-- ===== SEITE 5 · Wo wohne und lerne ich? (Kapitel 4) ===== -->
+<template data-page="5" data-title="Wo wohne und lerne ich?" data-teaser="Mein Zimmer, meine Lieblingsorte und meine Traumreise." data-crumb="Schritt 5 · Wenden · Kapitel 4">
+  <header class="pg-hero">
+    <p class="pg-kicker">Kapitel 4</p>
+    <h2 class="pg-title">Wo wohne und lerne ich?</h2>
+    <p class="pg-lede ph">Intro: where do you live? (im Studentenwohnheim, in einer Wohnung …)</p>
+  </header>
+  <div class="pg-split">
+    <figure class="photo">
+      <div class="photo-ph" style="--ar: 4 / 3"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Foto: Mein Zimmer</span><code>images/5-zimmer.jpg</code></div>
+      <figcaption><span class="ph-inline">Bildunterschrift</span></figcaption>
+    </figure>
+    <div>
+      <h3>Was ist in meinem Zimmer?</h3>
+      <p class="ph">Describe your house / room / apartment (In meinem Zimmer gibt es ein Bett, einen Schreibtisch …)</p>
+    </div>
+  </div>
+  <section class="pg-section">
+    <h3>Meine Lieblingsorte</h3>
+    <div class="photo-row">
+      <figure class="photo">
+        <div class="photo-ph" style="--ar: 4 / 3"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Lieblingsort 1</span><code>images/5-ort-1.jpg</code></div>
+        <figcaption><span class="ph-inline">Wo ist das? Warum gefällt es dir?</span></figcaption>
+      </figure>
+      <figure class="photo">
+        <div class="photo-ph" style="--ar: 4 / 3"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Lieblingsort 2</span><code>images/5-ort-2.jpg</code></div>
+        <figcaption><span class="ph-inline">Wo ist das? Warum gefällt es dir?</span></figcaption>
+      </figure>
+    </div>
+    <p class="ph">Where do you like to study / spend time? (in der Bibliothek, im Café …)</p>
+  </section>
+  <section class="pg-section">
+    <h3>Wohin möchte ich reisen?</h3>
+    <p class="ph">Where would you like to travel and why? (Ich möchte nach … reisen, weil …)</p>
+  </section>
+  <aside class="vocab">
+    <h3>Neue Wort</h3>
+    <p class="ph">Optional: house / room / places words from Kapitel 4.</p>
+  </aside>
+</template>
+
+<!-- ===== SEITE 6 · Mein Tag (Kapitel 2 & 4) ===== -->
+<template data-page="6" data-title="Mein Tag" data-teaser="Von morgens bis abends: meine Tagesroutine." data-crumb="Schritt 6 · Auf den Teller · Kapitel 2 &amp; 4">
+  <header class="pg-hero">
+    <p class="pg-kicker">Kapitel 2 &amp; 4</p>
+    <h2 class="pg-title">Mein Tag</h2>
+    <p class="pg-lede ph">Intro: what does a normal day look like for you?</p>
+  </header>
+  <div class="pg-split">
+    <ol class="timeline">
+      <li class="tl-part">Morgens</li>
+      <li><span class="tl-time ph-inline">7:30 Uhr</span><span class="ph-inline">Ich stehe auf.</span></li>
+      <li><span class="tl-time ph-inline">8:00 Uhr</span><span class="ph-inline">…</span></li>
+      <li class="tl-part">Mittags</li>
+      <li><span class="tl-time ph-inline">12:00 Uhr</span><span class="ph-inline">…</span></li>
+      <li class="tl-part">Nachmittags</li>
+      <li><span class="tl-time ph-inline">15:00 Uhr</span><span class="ph-inline">…</span></li>
+      <li><span class="tl-time ph-inline">17:00 Uhr</span><span class="ph-inline">…</span></li>
+      <li class="tl-part">Abends</li>
+      <li><span class="tl-time ph-inline">19:00 Uhr</span><span class="ph-inline">…</span></li>
+      <li><span class="tl-time ph-inline">23:00 Uhr</span><span class="ph-inline">Ich gehe ins Bett.</span></li>
+    </ol>
+    <figure class="photo">
+      <div class="photo-ph" style="--ar: 4 / 5"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Foto: Mein Tag</span><code>images/6-tag.jpg</code></div>
+      <figcaption><span class="ph-inline">Bildunterschrift</span></figcaption>
+    </figure>
+  </div>
+  <section class="pg-section">
+    <h3>Mein Lieblingsteil des Tages</h3>
+    <p class="ph">Optional: your favorite part of the day and why.</p>
+  </section>
+  <aside class="vocab">
+    <h3>Neue Wort</h3>
+    <p class="ph">Optional: separable verbs and time expressions you used (aufstehen, um … Uhr …).</p>
+  </aside>
+</template>
+
+<!-- ===== SEITE 7 · Mein Projekt ===== -->
+<template data-page="7" data-title="Mein Projekt" data-teaser="Mein Poster, meine Präsentation und meine Meinung." data-crumb="Schritt 7 · Butter &amp; Sirup · Projekt">
+  <header class="pg-hero">
+    <p class="pg-kicker">Projekt</p>
+    <h2 class="pg-title">Mein Projekt</h2>
+    <p class="pg-lede ph">What was your project about? (Mein Projekt ist über …)</p>
+  </header>
+  <div class="pg-split">
+    <figure class="photo">
+      <div class="photo-ph" style="--ar: 3 / 4"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Mein Poster</span><code>images/7-poster.jpg</code></div>
+      <figcaption><span class="ph-inline">Bildunterschrift</span></figcaption>
+    </figure>
+    <div>
+      <h3>Meine Präsentation</h3>
+      <p class="ph">Paste your poster / presentation text here.</p>
+      <p class="ph">(Add more paragraphs as needed.)</p>
+    </div>
+  </div>
+  <section class="pg-section">
+    <h3>Meine Meinung</h3>
+    <p class="ph">Your opinion on the topic (Ich finde … / Meiner Meinung nach …)</p>
+  </section>
+</template>
+
+<!-- ===== SEITE 8 · Nachschlag (Extra-Seite) ===== -->
+<template data-page="8" data-title="Nachschlag" data-teaser="Eine Extra-Portion: noch mehr über mich." data-crumb="Nachschlag · Extra-Seite">
+  <header class="pg-hero">
+    <p class="pg-kicker">Extra</p>
+    <h2 class="pg-title">Nachschlag</h2>
+    <p class="pg-lede ph">Your own extra page! Ideas: Lieblingsrestaurants in Pittsburgh, mein Deutschkurs, meine Familie, meine Lieblingssachen …</p>
+  </header>
+  <div class="pg-split">
+    <figure class="photo">
+      <div class="photo-ph" style="--ar: 4 / 3"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Foto</span><code>images/8-extra.jpg</code></div>
+      <figcaption><span class="ph-inline">Bildunterschrift</span></figcaption>
+    </figure>
+    <div>
+      <h3><span class="ph-inline">Überschrift</span></h3>
+      <p class="ph">Text for your extra page.</p>
+    </div>
+  </div>
+</template>
+
+<script src="js/main.js" defer></script>
+<script src="js/steps.js" defer></script>
+</body>
+</html>

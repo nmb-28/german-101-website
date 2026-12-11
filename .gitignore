@@ -1,0 +1,7 @@
+.DS_Store
+~$*
+# Only the website is tracked
+/*
+!/website/
+!/.gitignore
+!/.github/
