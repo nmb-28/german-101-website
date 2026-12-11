@@ -210,7 +210,7 @@ button { font: inherit; color: inherit; }
   .rail-line { left: 15px; top: 0; bottom: 0; width: 4px; }
   .rail-fill { left: 15px; top: 0; width: 4px; height: calc(var(--p) * 100%); }
   .rail-token { left: 17px; top: calc(var(--p) * 100%); transform: translate(-50%, -50%); }
-  .station { top: calc(var(--i) / 6 * 100%); left: 0; transform: translateY(-50%); height: 44px; gap: 14px; padding-right: 8px; }
+  .station { top: calc(var(--i) / 5 * 100%); left: 0; transform: translateY(-50%); height: 44px; gap: 14px; padding-right: 8px; }
   .station .dot { margin-left: 9px; }
   .rail-label { position: absolute; left: 0; top: calc(100% + 30px); width: 88px; white-space: normal; line-height: 1.35; font-size: 12px; }
   .rail-label .rail-num { display: block; font-size: 22px; letter-spacing: 0; }
@@ -229,7 +229,7 @@ button { font: inherit; color: inherit; }
   .rail-line { top: 50%; left: 0; right: 0; height: 4px; margin-top: -2px; }
   .rail-fill { top: 50%; left: 0; height: 4px; margin-top: -2px; width: calc(var(--p) * 100%); }
   .rail-token { top: 50%; left: calc(var(--p) * 100%); transform: translate(-50%, -50%); width: 30px; height: 30px; }
-  .station { left: calc(var(--i) / 6 * 100%); top: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; justify-content: center; }
+  .station { left: calc(var(--i) / 5 * 100%); top: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; justify-content: center; }
   .station .num, .rail-label { display: none; }
 }
 
@@ -374,6 +374,8 @@ button { font: inherit; color: inherit; }
 
 /* Animierte SVG-Teile */
 .scene .a { transform-box: fill-box; transform-origin: center; }
+.stage-swap .scene-b { position: absolute; z-index: 1; left: 0; top: 0; opacity: 0; pointer-events: none; }
+.stage-swap.is-swapped .scene-b { pointer-events: auto; }
 .scene .whisk-anim { transform-origin: 50% 0%; }
 .scene [data-tap] { transition: filter .2s, opacity .3s; }
 .scene [data-tap].is-live { cursor: pointer; animation: bob 2.2s ease-in-out infinite; }

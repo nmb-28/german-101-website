@@ -1,5 +1,5 @@
 /* =========================================================
-   steps.js – die 7 interaktiven Back-Schritte
+   steps.js – die 6 interaktiven Back-Schritte
    ========================================================= */
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -393,11 +393,13 @@
   })();
 
   /* =========================================================
-     SCHRITT 6 – Auf den Teller
+     SCHRITT 6 – Servieren: auf den Teller, dann Butter und Sirup
      ========================================================= */
+  const s7left = [];
   makeStep(6, [
     {
       key: 'teller', label: 'Auf den Teller legen',
+      after: 'Mmm! Jetzt Butter und Sirup.',
       run: async () => {
         const pan = $('#pan6');
         const cake = $('#move-cake');
@@ -412,17 +414,20 @@
           { transform: 'translate(164px,6px) rotate(0deg)', offset: 0.88 },
           { transform: 'translate(164px,2px) rotate(0deg)' },
         ], { duration: 860, easing: 'cubic-bezier(.35,.6,.4,1)' });
+        await wait(250);
+        // Szene wechseln: Pfanne weg, Teller mit Butter und Sirup
+        const stage = $('#schritt-6 .stage-swap');
+        const sa = $('#scene6a');
+        const sb = $('#scene6b');
+        anim(sa, [{ opacity: 1 }, { opacity: 0 }], { duration: 450 });
+        await anim(sb, [{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 450 });
+        stage.classList.add('is-swapped');
+        sa.setAttribute('aria-hidden', 'true');
+        sb.removeAttribute('aria-hidden');
       },
     },
-  ], { doneText: 'Ab auf den Teller – sieht lecker aus!' });
-
-  /* =========================================================
-     SCHRITT 7 – Butter und Sirup
-     ========================================================= */
-  const s7left = [];
-  makeStep(7, [
     {
-      key: 'butter', label: 'Butter drauflegen',
+      key: 'butter', needs: ['teller'], label: 'Butter drauflegen',
       after: () => (s7left.includes('sirup') ? 'Fast fertig!' : 'Mmm! Jetzt noch Sirup.'),
       run: async () => {
         s7left.push('butter');
@@ -442,7 +447,7 @@
       },
     },
     {
-      key: 'sirup', label: 'Sirup drübergießen',
+      key: 'sirup', needs: ['teller'], label: 'Sirup drübergießen',
       after: () => (s7left.includes('butter') ? 'Fast fertig!' : 'Mmm! Jetzt noch die Butter.'),
       run: async () => {
         s7left.push('sirup');
