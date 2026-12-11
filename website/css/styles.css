@@ -583,7 +583,7 @@ button { font: inherit; color: inherit; }
 .facts { margin: 0; display: grid; border: 2px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--paper); }
 .facts > div { display: grid; grid-template-columns: minmax(120px, 40%) 1fr; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
 .facts > div:last-child { border-bottom: 0; }
-.facts dt { font-weight: 800; color: var(--honey-deep); }
+.facts dt { font-weight: 800; color: var(--honey-deep); min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .facts dd { margin: 0; }
 .seasons { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .season { display: grid; gap: 10px; align-content: start; background: var(--paper); border: 2px solid var(--line); border-radius: 20px; padding: 12px; }
