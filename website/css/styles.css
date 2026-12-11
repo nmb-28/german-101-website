@@ -473,8 +473,6 @@ button { font: inherit; color: inherit; }
   background: var(--butter); border: 2px solid var(--ink);
   font-family: var(--f-display); font-weight: 700; font-size: 20px; margin-bottom: 6px;
 }
-.mini-card.is-extra { background: var(--cream-2); border-style: dashed; }
-.mini-card.is-extra:hover { background: var(--butter-soft); }
 .mini-step { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--honey-deep); }
 .mini-card .card-title { font-size: 22px; }
 .mini-card .card-teaser { font-size: 15px; }
@@ -520,7 +518,7 @@ button { font: inherit; color: inherit; }
 .dlg-close:hover { background: var(--cream-2); transform: rotate(90deg); }
 .dlg-close .i { width: 22px; height: 22px; }
 .dlg-tabs {
-  display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
   border-bottom: 2px solid var(--ink); background: var(--paper);
 }
 .dlg-tabs button {

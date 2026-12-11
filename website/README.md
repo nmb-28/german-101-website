@@ -18,7 +18,6 @@ A German class website where you bake a pancake. Each of the 6 steps unlocks one
 | 4 | Teig in die Pfanne gießen | Was ich esse? (Kapitel 3) |
 | 5 | Pfannkuchen wenden | Wo wohne und lerne ich? (Kapitel 4) |
 | 6 | Servieren: auf den Teller, dann Butter und Sirup | Mein Projekt |
-| + | Nachschlag (end of the page) | Extra page of your choice |
 
 ## Placeholders
 - Anything with a striped "PLATZHALTER" box (`class="ph"`) or a dashed yellow underline (`class="ph-inline"`) still needs real content.
@@ -27,7 +26,7 @@ A German class website where you bake a pancake. Each of the 6 steps unlocks one
   `<img src="images/1-ich.jpg" alt="Short description" style="--ar: 4 / 5">`.
   The first photo on each page is also used automatically as the thumbnail on that step's card.
 
-Expected photo filenames: `1-ich`, `2-vip`, `3-outfit`, `3-winter`, `3-fruehling`, `3-sommer`, `3-herbst`, `4-essen`, `5-haus`, `5-mitbewohner`, `5-mitbewohner-2`, `5-mitbewohner-3`, `5-pitt`, `7-poster`, `8-extra` (.jpg).
+Expected photo filenames: `1-ich`, `2-vip`, `3-outfit`, `3-winter`, `3-fruehling`, `3-sommer`, `3-herbst`, `4-essen`, `5-haus`, `5-mitbewohner`, `5-mitbewohner-2`, `5-mitbewohner-3`, `5-pitt`, `7-poster` (.jpg).
 
 ## Viewing it
 Double-clicking `index.html` works. To publish it, upload the whole folder to any static host (GitHub Pages, Netlify Drop, etc.).
