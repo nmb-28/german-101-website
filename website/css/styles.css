@@ -614,3 +614,18 @@ button { font: inherit; color: inherit; }
   .js .step .step-copy, .js .step .step-stage { opacity: 1; transform: none; }
   .js .loader { display: none; }
 }
+
+/* Folien (Seite 6) */
+.slideshow { display: grid; gap: 12px; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 18px; border: 2px solid var(--ink); background: #111; scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; }
+.slides:focus-visible { outline: 3px solid var(--honey); outline-offset: 3px; }
+.slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.slide-nav { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.slide-nav .btn { padding: 8px 14px; }
+.slide-prev svg { transform: rotate(180deg); }
+.slide-nav .btn:disabled { opacity: .35; cursor: default; }
+.slide-count { font-family: var(--f-display); font-weight: 600; min-width: 4em; text-align: center; }
+.sources { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; font-size: 15px; }
+.sources a { overflow-wrap: anywhere; color: var(--honey-deep); }

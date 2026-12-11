@@ -243,6 +243,39 @@
     if (card) card.classList.remove('is-new');
   }
 
+  /* ---------- Folien (Seite 6) ---------- */
+  function slideState(show) {
+    const track = show.querySelector('.slides');
+    const n = track.children.length;
+    const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    show.querySelector('.slide-count').textContent = `${i + 1} / ${n}`;
+    show.querySelector('.slide-prev').disabled = i <= 0;
+    show.querySelector('.slide-next').disabled = i >= n - 1;
+    return { track, i, n };
+  }
+  content.addEventListener('click', (e) => {
+    const b = e.target.closest('.slide-prev, .slide-next');
+    if (!b) return;
+    const show = b.closest('.slideshow');
+    const { track, i } = slideState(show);
+    const to = b.classList.contains('slide-next') ? i + 1 : i - 1;
+    track.scrollTo({ left: to * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  content.addEventListener('scroll', (e) => {
+    if (e.target.classList && e.target.classList.contains('slides')) slideState(e.target.closest('.slideshow'));
+  }, true);
+  content.addEventListener('keydown', (e) => {
+    if (!e.target.classList || !e.target.classList.contains('slides')) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const show = e.target.closest('.slideshow');
+    show.querySelector(e.key === 'ArrowRight' ? '.slide-next' : '.slide-prev').click();
+  });
+  new MutationObserver(() => {
+    const show = content.querySelector('.slideshow');
+    if (show) slideState(show);
+  }).observe(content, { childList: true });
+
   window.Site = { completeStep, openPage };
 
   // Direkt-Link (#seite-3) öffnet die Seite
